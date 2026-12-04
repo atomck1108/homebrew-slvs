@@ -1,2 +1,76 @@
 # homebrew-slvs
-Homebrew tap for S.L.V.S. (macOS)
+
+Homebrew tap для **S.L.V.S.** — панели проектов с агентами Claude Code (macOS).
+
+Нужен Mac на **Apple Silicon** (M1 и новее), macOS 11 или новее, и [Homebrew](https://brew.sh).
+Для Mac на Intel сборки через Homebrew нет — ставьте из архива исходников (`install-macos.sh`).
+
+## Установка
+
+```bash
+brew install --cask atomck1108/slvs/slvs
+```
+
+Приложение ляжет в «Программы» как **S.L.V.S.**. Откройте его из Launchpad или Spotlight.
+
+S.L.V.S. работает через **Claude Code**. Если команды `claude` ещё нет:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+claude    # один раз войти в аккаунт
+```
+
+## Обновление
+
+```bash
+brew update
+brew upgrade --cask slvs
+```
+
+Кнопка «Обновить» внутри приложения для установки через Homebrew не работает: она обновляет установку
+из git-клона исходников. Новые версии приходят только через `brew upgrade`.
+
+## Удаление
+
+```bash
+brew uninstall --cask slvs          # только приложение; данные и настройки остаются
+brew uninstall --zap --cask slvs    # приложение и все данные S.L.V.S.
+```
+
+`--zap` дополнительно останавливает и убирает LaunchAgent-ы `local.slvs` (автозапуск при входе) и
+`local.slvs.cliproxy` (CLIProxy), а затем удаляет:
+
+- `~/Library/Application Support/slvs` — данные панели;
+- `~/.local/share/slvs` — CLIProxy, который ставила панель;
+- `~/.slvs-tools`;
+- кэши и настройки `local.slvs` в `~/Library`.
+
+Папку `~/.cli-proxy-api` (ключи и настройки CLIProxy) `--zap` не трогает: ею может пользоваться и
+CLIProxy, поставленный отдельно. Если она не нужна, удалите её сами.
+
+## Карантин и Gatekeeper
+
+Сборка **не подписана** Apple Developer ID и не нотаризована. Поэтому после установки cask сам снимает
+с приложения атрибут карантина (`xattr -dr com.apple.quarantine`), и macOS открывает его без
+предупреждения. Если macOS всё же пишет, что приложение «повреждено» или «от неустановленного
+разработчика», выполните:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/S.L.V.S..app"
+```
+
+## CLIProxy
+
+Отдельно ставить CLIProxy не нужно. В приложении откройте «Настройки → CLIProxy» и нажмите «Установить»
+или «Запустить»: панель скачает CLIProxy из релизов
+[router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) под вашу архитектуру,
+проверит SHA-256 и запустит его службой macOS (LaunchAgent `local.slvs.cliproxy`). Служба не
+останавливается при закрытии окна и выходе из S.L.V.S., а после сбоя launchd поднимает её снова.
+`brew upgrade` её не трогает. Журнал: `~/Library/Application Support/slvs/logs/cliproxy.log`.
+
+## Как устроен tap
+
+`Casks/slvs.rb` и этот README обновляет CI основного репозитория S.L.V.S. при выпуске версии (тег
+`vX.Y.Z`): собирает DMG на macOS, публикует его в [Releases](https://github.com/atomck1108/homebrew-slvs/releases)
+этого репозитория и записывает в cask новые `version` и `sha256`. Не правьте файлы здесь руками: при
+следующем выпуске их перезапишут.
