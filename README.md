@@ -8,6 +8,8 @@ Homebrew tap для **S.L.V.S.** — панели проектов с агент
 ## Установка
 
 ```bash
+brew tap atomck1108/slvs
+brew trust atomck1108/slvs    # Homebrew 6+ ставит из стороннего tap только после доверия
 brew install --cask atomck1108/slvs/slvs
 ```
 

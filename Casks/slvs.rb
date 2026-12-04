@@ -1,6 +1,6 @@
 cask "slvs" do
-  version "0.1.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "0.1.3"
+  sha256 "81f824350cde8d47053909db5a629818c3537dde79f61c217a914011a61876b4"
 
   url "https://github.com/atomck1108/homebrew-slvs/releases/download/v#{version}/slvs-#{version}-arm64.dmg"
   name "S.L.V.S."
@@ -13,14 +13,14 @@ cask "slvs" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :big_sur"
+  depends_on :macos
 
   app "S.L.V.S..app"
 
   # The build is not signed with an Apple Developer ID: without this Gatekeeper blocks the first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/S.L.V.S..app"]
+  # The quarantine is removed from the staged app before it is moved to /Applications (no App Management prompt).
+  preflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/S.L.V.S..app"]
   end
 
   uninstall quit: "local.slvs"
