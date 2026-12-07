@@ -80,7 +80,7 @@ scoop bucket add slvs https://github.com/atomck1108/homebrew-slvs
 scoop install slvs
 ```
 
-Scoop скачивает установщик из [Releases](https://github.com/atomck1108/homebrew-slvs/releases) и запускает
+Scoop скачивает установщик из [Releases](https://github.com/atomck1108/slvs/releases) и запускает
 его тихо: S.L.V.S. ставится в `%LOCALAPPDATA%\S.L.V.S.` с ярлыком в меню «Пуск» и сам доставляет то, чего
 нет (WebView2, Git for Windows, Node.js, Claude Code, CLIProxyAPI). Это занимает несколько минут, журнал —
 `%APPDATA%\slvs\logs\setup.log`. Потом один раз войдите в Claude: в терминале `claude`.
@@ -98,8 +98,8 @@ scoop uninstall slvs    # данные в %APPDATA%\slvs остаются
 
 ## Как устроен tap
 
-`Casks/slvs.rb`, `bucket/slvs.json` и этот README обновляет CI основного репозитория S.L.V.S. при выпуске
-версии (тег `vX.Y.Z`, патч-версии ставятся автоматически после зелёной сборки): собирает DMG на macOS и
-установщик NSIS на Windows, публикует их в одном релизе [Releases](https://github.com/atomck1108/homebrew-slvs/releases)
-этого репозитория и записывает в cask и манифест Scoop новые версию и sha256. Не правьте файлы здесь
-руками: при следующем выпуске их перезапишут.
+`Casks/slvs.rb`, `bucket/slvs.json` и этот README обновляет при выпуске версии (тег `vX.Y.Z`) workflow
+публичного репозитория [atomck1108/slvs](https://github.com/atomck1108/slvs): он собирает DMG на macOS и установщик NSIS
+на Windows, публикует их в [Releases](https://github.com/atomck1108/slvs/releases) того репозитория и записывает
+в cask и манифест Scoop новые версию и sha256. Релизы до 0.1.5 лежат в Releases этого tap. Не правьте
+файлы здесь руками: при следующем выпуске их перезапишут.

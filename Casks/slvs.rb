@@ -1,11 +1,11 @@
 cask "slvs" do
-  version "0.1.5"
-  sha256 "93c5ba9ca59f1c37a2bed39b0dd03a58fae37caaf97d1a412d13786075ef30d5"
+  version "0.1.7"
+  sha256 "69e422708b4f28481be9b95c5c28b59eb59b74c52660c828195045bf9c1b860d"
 
-  url "https://github.com/atomck1108/homebrew-slvs/releases/download/v#{version}/slvs-#{version}-arm64.dmg"
+  url "https://github.com/atomck1108/slvs/releases/download/v#{version}/slvs-#{version}-arm64.dmg"
   name "S.L.V.S."
   desc "Project panel for Claude Code agents"
-  homepage "https://github.com/atomck1108/homebrew-slvs"
+  homepage "https://github.com/atomck1108/slvs"
 
   livecheck do
     url :url

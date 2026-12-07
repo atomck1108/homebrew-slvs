@@ -1,0 +1,49 @@
+{
+    "version": "0.1.7",
+    "description": "Project panel for Claude Code agents",
+    "homepage": "https://github.com/atomck1108/slvs",
+    "license": "Unknown",
+    "notes": [
+        "S.L.V.S. is installed by its own installer into %LOCALAPPDATA%\\S.L.V.S. (Start menu: S.L.V.S.).",
+        "Data and settings stay in %APPDATA%\\slvs after `scoop uninstall slvs`.",
+        "S.L.V.S. needs Claude Code: run `claude` once in a terminal to sign in."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/atomck1108/slvs/releases/download/v0.1.7/slvs-0.1.7-x64-setup.exe#/setup.exe",
+            "hash": "418b9c709b94f6e07a8367268f0e88e158acb17a67910ff639d9fc6eb3a5a437"
+        }
+    },
+    "installer": {
+        "script": [
+            "# Not -Wait: it also waits for children, and the CLIProxyAPI started by the setup keeps running.",
+            "$p = Start-Process -FilePath \"$dir\\setup.exe\" -ArgumentList '/S' -PassThru",
+            "$null = $p.Handle",
+            "$p.WaitForExit()",
+            "if ($p.ExitCode -ne 0) { throw \"S.L.V.S. setup exited with code $($p.ExitCode)\" }",
+            "Remove-Item \"$dir\\setup.exe\" -Force"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$app = \"$env:LOCALAPPDATA\\S.L.V.S.\"",
+            "if (Test-Path \"$app\\uninstall.exe\") {",
+            "    $p = Start-Process -FilePath \"$app\\uninstall.exe\" -ArgumentList '/S' -PassThru",
+            "    $null = $p.Handle",
+            "    $p.WaitForExit()",
+            "    # The NSIS uninstaller restarts itself from %TEMP%: wait until slvs.exe is gone.",
+            "    foreach ($i in 1..60) { if (-not (Test-Path \"$app\\slvs.exe\")) { break }; Start-Sleep -Seconds 1 }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/atomck1108/slvs"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/atomck1108/slvs/releases/download/v$version/slvs-$version-x64-setup.exe#/setup.exe"
+            }
+        }
+    }
+}
