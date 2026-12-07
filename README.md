@@ -1,6 +1,7 @@
 # homebrew-slvs
 
-Homebrew tap для **S.L.V.S.** — панели проектов с агентами Claude Code (macOS).
+Homebrew tap и Scoop bucket для **S.L.V.S.** — панели проектов с агентами Claude Code (macOS и Windows).
+Windows — в разделе [Windows (Scoop)](#windows-scoop).
 
 Нужен Mac на **Apple Silicon** (M1 и новее), macOS 11 или новее, и [Homebrew](https://brew.sh).
 Для Mac на Intel сборки через Homebrew нет — ставьте из архива исходников (`install-macos.sh`).
@@ -70,9 +71,35 @@ xattr -dr com.apple.quarantine "/Applications/S.L.V.S..app"
 останавливается при закрытии окна и выходе из S.L.V.S., а после сбоя launchd поднимает её снова.
 `brew upgrade` её не трогает. Журнал: `~/Library/Application Support/slvs/logs/cliproxy.log`.
 
+## Windows (Scoop)
+
+Нужна Windows 10 (1809+) или 11, x64, и [Scoop](https://scoop.sh).
+
+```powershell
+scoop bucket add slvs https://github.com/atomck1108/homebrew-slvs
+scoop install slvs
+```
+
+Scoop скачивает установщик из [Releases](https://github.com/atomck1108/homebrew-slvs/releases) и запускает
+его тихо: S.L.V.S. ставится в `%LOCALAPPDATA%\S.L.V.S.` с ярлыком в меню «Пуск» и сам доставляет то, чего
+нет (WebView2, Git for Windows, Node.js, Claude Code, CLIProxyAPI). Это занимает несколько минут, журнал —
+`%APPDATA%\slvs\logs\setup.log`. Потом один раз войдите в Claude: в терминале `claude`.
+
+Обновление и удаление:
+
+```powershell
+scoop update
+scoop update slvs
+scoop uninstall slvs    # данные в %APPDATA%\slvs остаются
+```
+
+Без Scoop можно скачать `slvs-X.Y.Z-x64-setup.exe` из Releases и запустить его. Подписи у установщика
+нет: SmartScreen может предупредить о неизвестном издателе («Подробнее» → «Выполнить в любом случае»).
+
 ## Как устроен tap
 
-`Casks/slvs.rb` и этот README обновляет CI основного репозитория S.L.V.S. при выпуске версии (тег
-`vX.Y.Z`): собирает DMG на macOS, публикует его в [Releases](https://github.com/atomck1108/homebrew-slvs/releases)
-этого репозитория и записывает в cask новые `version` и `sha256`. Не правьте файлы здесь руками: при
-следующем выпуске их перезапишут.
+`Casks/slvs.rb`, `bucket/slvs.json` и этот README обновляет CI основного репозитория S.L.V.S. при выпуске
+версии (тег `vX.Y.Z`, патч-версии ставятся автоматически после зелёной сборки): собирает DMG на macOS и
+установщик NSIS на Windows, публикует их в одном релизе [Releases](https://github.com/atomck1108/homebrew-slvs/releases)
+этого репозитория и записывает в cask и манифест Scoop новые версию и sha256. Не правьте файлы здесь
+руками: при следующем выпуске их перезапишут.
