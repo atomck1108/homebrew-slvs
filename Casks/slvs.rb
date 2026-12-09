@@ -1,6 +1,6 @@
 cask "slvs" do
-  version "0.1.10"
-  sha256 "5c5412a4659fa17def53a1f1b8b827e6b7852403bbe7167ebbfde68180cf4b92"
+  version "0.1.11"
+  sha256 "df74e80f9294d41fe6e9cedb68fe51fb7604917b0d1e683645cdd4349b0a920a"
 
   url "https://github.com/atomck1108/slvs/releases/download/v#{version}/slvs-#{version}-arm64.dmg"
   name "S.L.V.S."
