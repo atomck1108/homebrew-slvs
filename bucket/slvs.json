@@ -1,5 +1,5 @@
 {
-    "version": "0.1.11",
+    "version": "0.1.12",
     "description": "Project panel for Claude Code agents",
     "homepage": "https://github.com/atomck1108/slvs",
     "license": "Unknown",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/atomck1108/slvs/releases/download/v0.1.11/slvs-0.1.11-x64-setup.exe#/setup.exe",
-            "hash": "1259758b6b8e476c6fe21e727db76b6922b7293f76b340b624a9c8e1f29d6d2e"
+            "url": "https://github.com/atomck1108/slvs/releases/download/v0.1.12/slvs-0.1.12-x64-setup.exe#/setup.exe",
+            "hash": "386fe8709f428bb518b466020871d6fe2fcdd161b44197f055a95c1ffd2744fc"
         }
     },
     "installer": {
