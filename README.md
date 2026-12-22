@@ -4,7 +4,7 @@ Homebrew tap и Scoop bucket для **S.L.V.S.** — панели проекто
 Windows — в разделе [Windows (Scoop)](#windows-scoop).
 
 Нужен Mac на **Apple Silicon** (M1 и новее), macOS 11 или новее, и [Homebrew](https://brew.sh).
-Для Mac на Intel сборки через Homebrew нет — ставьте из архива исходников (`install-macos.sh`).
+Для Mac на Intel сборки нет.
 
 ## Установка
 
@@ -30,8 +30,7 @@ brew update
 brew upgrade --cask slvs
 ```
 
-Кнопка «Обновить» внутри приложения для установки через Homebrew не работает: она обновляет установку
-из git-клона исходников. Новые версии приходят только через `brew upgrade`.
+Новые версии приходят через `brew upgrade`.
 
 ## Удаление
 
@@ -96,10 +95,8 @@ scoop uninstall slvs    # данные в %APPDATA%\slvs остаются
 Без Scoop можно скачать `slvs-X.Y.Z-x64-setup.exe` из Releases и запустить его. Подписи у установщика
 нет: SmartScreen может предупредить о неизвестном издателе («Подробнее» → «Выполнить в любом случае»).
 
-## Как устроен tap
+## Файлы tap
 
-`Casks/slvs.rb`, `bucket/slvs.json` и этот README обновляет при выпуске версии (тег `vX.Y.Z`) workflow
-публичного репозитория [atomck1108/slvs](https://github.com/atomck1108/slvs): он собирает DMG на macOS и установщик NSIS
-на Windows, публикует их в [Releases](https://github.com/atomck1108/slvs/releases) того репозитория и записывает
-в cask и манифест Scoop новые версию и sha256. Релизы до 0.1.5 лежат в Releases этого tap. Не правьте
-файлы здесь руками: при следующем выпуске их перезапишут.
+`Casks/slvs.rb`, `bucket/slvs.json` и этот README обновляются сами при выпуске версии. Сборки лежат в
+[Releases](https://github.com/atomck1108/slvs/releases), до 0.1.5 — в Releases этого tap. Не правьте файлы здесь
+руками: при следующем выпуске их перезапишут.
